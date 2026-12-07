@@ -1,22 +1,32 @@
-// All site copy and data lives here. Replace [BRACKETED] placeholders before launch.
+import kitchen1 from './assets/Coastal_Kitchen_Image.jpeg'
+import bath1 from './assets/Coastal_Bathroom1.jpeg'
+import bath2 from './assets/Coastal_Bathrrom2.jpeg'
+
+// Turn sections on/off here
+export const show = {
+  team: false,
+  partners: false,
+  featuredProject: false,
+}
+
 export const nav = [
-  { label: 'Selected work', href: '#work' },
-  { label: 'Our expertise', href: '#expertise' },
-  { label: 'Our approach', href: '#approach' },
-  { label: 'The team', href: '#team' },
+  { label: 'Selected work', href: '/#work' },
+  { label: 'Our expertise', href: '/#expertise' },
+  { label: 'Our approach', href: '/#approach' },
+  ...(show.team ? [{ label: 'The team', href: '/#team' }] : []),
 ]
 
 export const contact = {
-  email: 'hello@example.com', // [EMAIL]
-  phone: '[PHONE]',
-  address: '[OFFICE ADDRESS]',
+  email: 'info@coastrcs.com', // [EMAIL]
+  phone: '(561) 800-6493',
+  address: '6600 Georgia Ave. Suite 4, WPB, FL 33405',
 }
 
 // Add `image` (imported file or URL) + `alt` to show a real photo instead of the placeholder.
 export const projects = [
-  { label: 'Coral Gables · Full renovation', name: '[PROJECT NAME]' },
-  { label: 'Palm Beach · Custom home', name: '[PROJECT NAME]' },
-  { label: 'Miami · Full renovation', name: '[PROJECT NAME]' },
+  { id: 'p1', featured: true, label: 'Boyton Beach · Full Kitchen Renovation', image: kitchen1},
+  { id: 'p2', featured: true, label: 'Jupiter · Full Bathroom Renovation', image: bath1 },
+  { id: 'p3', featured: true, label: 'Wellington · Full Bathroom Renovation', image: bath2},
 ]
 
 export const services = [

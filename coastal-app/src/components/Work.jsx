@@ -1,22 +1,31 @@
-import symbolRev from '../assets/symbol-rev.png'
-import { contact, checklist } from '../content.js'
+import Media from './Media.jsx'
+import ProjectGrid from './ProjectGrid.jsx'
+import { Link } from '../router.jsx'
+import { projects, show } from '../content.js'
 
-export default function Contact() {
+export default function Work() {
+  const featured = projects.filter((p) => p.featured)
   return (
-    <section id="contact" className="on-navy contact">
-      <img className="motif" src={symbolRev} alt="" aria-hidden="true" />
-      <div className="wrap">
-        <div className="left">
-          <p className="eyebrow light">Start a project</p>
-          <h2>Your vision. <em>Our next conversation.</em></h2>
-          <p>Tell us about your home and what you want to change. We will respond with clear next steps.</p>
-          <a className="btn btn-white" href={`mailto:${contact.email}`}>Contact our team</a>
+    <section id="work" className="wrap sec">
+      <div className="head-row">
+        <div className="stack">
+          <p className="eyebrow">Selected work</p>
+          <h2>The details make <em>the difference.</em></h2>
         </div>
-        <div className="checklist">
-          <p className="eyebrow light">A good place to start</p>
-          <ul>{checklist.map((c) => <li key={c}>{c}</li>)}</ul>
-        </div>
+        <Link className="link-arrow rule" href="/projects">View all projects →</Link>
       </div>
+      <ProjectGrid items={featured} />
+      {show.featuredProject && (
+          <div className="feature">
+            <Media label="Before photo" />
+            <div className="copy">
+              <div className="label">In progress · [LOCATION]</div>
+              <h3>[Featured project name]</h3>
+              <p>Follow the transformation from first walkthrough to finished home, with same-angle before and after photos of real work.</p>
+              <a className="link-arrow" href="#contact">Follow the project ↗</a>
+            </div>
+          </div>
+        )}
     </section>
   )
 }

@@ -1,23 +1,21 @@
-import { steps } from '../content.js'
+import symbolRev from '../assets/symbol-rev.png'
+import { contact, checklist } from '../content.js'
 
-export default function Approach() {
+export default function Contact() {
   return (
-    <section id="approach" className="on-navy">
-      <div className="wrap sec">
-        <div className="stack" style={{ marginBottom: 48 }}>
-          <p className="eyebrow">Our approach</p>
-          <h2>A considered process. <em>A remarkable result.</em></h2>
+    <section id="contact" className="on-navy contact">
+      <img className="motif" src={symbolRev} alt="" aria-hidden="true" />
+      <div className="wrap">
+        <div className="left">
+          <p className="eyebrow light">Start a project</p>
+          <h2>Your vision. <em>Our next conversation.</em></h2>
+          <p>Tell us about your home and what you want to change. We will respond with clear next steps.</p>
+          <a className="btn btn-white" href={`mailto:${contact.email}`}>Contact our team</a>
         </div>
-        <div className="grid g-steps">
-          {steps.map((s) => (
-            <div key={s.n} className="step">
-              <div className="num">{s.n}</div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))}
+        <div className="checklist">
+          <p className="eyebrow light">A good place to start</p>
+          <ul>{checklist.map((c) => <li key={c}>{c}</li>)}</ul>
         </div>
-        <p style={{ margin: '48px 0 0' }}><a className="btn btn-white" href="#contact">Plan your project</a></p>
       </div>
     </section>
   )

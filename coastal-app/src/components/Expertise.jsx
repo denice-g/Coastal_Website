@@ -1,22 +1,25 @@
-import symbolRev from '../assets/symbol-rev.png'
+import { services } from '../content.js'
+import { ServiceIcon } from './Icons.jsx'
 
-export default function Hero() {
+export default function Expertise() {
   return (
-    <section id="top" className="on-navy hero">
-      <img className="motif" src={symbolRev} alt="" aria-hidden="true" />
-      <div className="wrap">
-        <p className="eyebrow light">Serving South Florida</p>
-        <h1>Your home.<br /><em>Your next chapter.</em></h1>
-        <p className="lead">A clear plan. Careful workmanship. A home shaped around the way you live. Full home renovations and custom home construction.</p>
-        <div className="actions">
-          <a className="btn btn-white" href="#expertise">Explore Coastal</a>
-          <a className="btn btn-ghost" href="#contact">Start a project</a>
+    <section id="expertise" className="sand">
+      <div className="wrap sec">
+        <div className="stack" style={{ marginBottom: 40 }}>
+          <p className="eyebrow">Our expertise</p>
+          <h2>One trusted partner. <em>Every chapter of home.</em></h2>
         </div>
-      </div>
-      <div className="strip">
-        <div className="wrap">
-          <span>Built Around Your Vision.</span>
-          <span>Full Home Renovations &nbsp;/&nbsp; Custom Homes</span>
+        <div className="grid g-svc">
+          {services.map((s) => (
+            <article key={s.title} className="svc">
+              <ServiceIcon name={s.icon} />
+              <h3>{s.title}</h3>
+              <div className="rule" />
+              <p>{s.blurb}</p>
+              <ul>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              <a className="link-arrow" href="#contact">Learn more →</a>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -1,17 +1,21 @@
-import symbolRev from '../assets/symbol-rev.png'
+import logo from '../assets/compact-light.png'
+import { nav } from '../content.js'
+import { Link } from '../router.jsx'
 
-// Image block. Pass `src` + `alt` for a real project photo; otherwise renders a branded placeholder.
-export default function Media({ src, alt = '', label, portrait = false }) {
+export default function Header() {
   return (
-    <div className={`media${portrait ? ' portrait' : ''}`}>
-      {src ? (
-        <img className="photo" src={src} alt={alt} />
-      ) : (
-        <>
-          <img src={symbolRev} alt="" />
-          <span>{label}</span>
-        </>
-      )}
-    </div>
+    <header className="site-header">
+      <div className="wrap">
+        <Link className="logo" href="/" aria-label="Coastal Renovation and Construction Solutions, home">
+          <img src={logo} alt="Coastal" />
+        </Link>
+        <nav className="nav" aria-label="Main">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href}>{n.label}</Link>
+          ))}
+          <Link className="btn btn-navy" href="/#contact">Start a project</Link>
+        </nav>
+      </div>
+    </header>
   )
 }
